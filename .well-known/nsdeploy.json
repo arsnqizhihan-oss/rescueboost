@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "rescueboost",
+        "rescueboost_assistant"
+      ],
+      "front_man": "rescueboost_assistant",
+      "network": "rescueboost",
+      "url": "rescueboost"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

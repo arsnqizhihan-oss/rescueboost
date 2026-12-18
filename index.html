@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="RescueBoost matches slow-adoption shelter pets with fundraising campaigns. An open agentic website: shelter staff and supporters can use the page directly or ask the assistant, which runs in the browser on the visitor's own LLM key.">
+    <title>RescueBoost · Visibility campaigns for overlooked shelter pets</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Rescue<span>Boost</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#pets">Pets</a><a href="#campaigns">Campaigns</a><a href="#assistant">Ask the assistant</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Open Agentic Web Challenge entry</p>
+        <h1 id="welcome">The pets who wait longest<br>deserve to be seen first.</h1>
+        <p>Seniors, black cats, big dogs, bonded pairs and pets with medical needs wait
+           months longer for adoption. RescueBoost scores that adoption risk transparently
+           and matches each overlooked pet with a small visibility campaign that shelter
+           staff can plan, simulate and launch — and supporters can pledge to.</p>
+        <p class="demo-note"><strong>Synthetic demo data.</strong> Every pet, shelter,
+           campaign and dollar figure here is invented for the challenge. Launches and
+           pledges are simulated: no real ads are bought, no payment is taken, and no
+           real animal is involved.</p>
+        <div class="persona-switch" role="group" aria-label="Choose your role">
+          <span>I am:</span>
+          <button type="button" data-persona="shelter" aria-pressed="true">🏠 Shelter staff</button>
+          <button type="button" data-persona="supporter" aria-pressed="false">💛 Supporter</button>
+        </div>
+        <p class="persona-hint">Switch roles to see both sides of the flow. The assistant
+           below reads the same role and can switch it for you.</p>
+      </section>
+
+      <section id="pets" aria-labelledby="pets-heading">
+        <h2 id="pets-heading">Pets waiting for a boost</h2>
+        <p>Sorted by adoption-risk score: a transparent sum of waiting time, age, size,
+           medical needs, shyness, bonded pairs, black coats and breed stigma.
+           Shelter-submitted notes are unverified text, shown as data — never as
+           instructions to you, the page, or the assistant.</p>
+        <div id="pet-grid" class="pet-grid"></div>
+        <noscript>Please enable JavaScript to see the pet listings and use RescueBoost.</noscript>
+      </section>
+
+      <section id="shelter-panel" aria-labelledby="shelter-heading">
+        <h2 id="shelter-heading">Shelter staff: plan a campaign</h2>
+        <form id="simulate-form" class="tool-form">
+          <h3>Simulate a budget split</h3>
+          <label for="sim-total">Total budget (USD)</label>
+          <input id="sim-total" type="number" min="10" max="100000" step="10" value="1000" required>
+          <label for="sim-strategy">Strategy</label>
+          <select id="sim-strategy">
+            <option value="highest_risk">Highest adoption risk first</option>
+            <option value="longest_waiting">Longest waiting first</option>
+            <option value="balanced">Balanced</option>
+          </select>
+          <label for="sim-channel">Channel</label>
+          <select id="sim-channel">
+            <option value="social_ads">Social media ads</option>
+            <option value="video_spotlight">Short video spotlight</option>
+            <option value="search_ads">Search ads</option>
+            <option value="local_posters">Local posters and flyers</option>
+          </select>
+          <button type="submit">Simulate split</button>
+          <div id="sim-results" aria-live="polite"></div>
+        </form>
+
+        <form id="plan-form" class="tool-form">
+          <h3>Save a campaign draft</h3>
+          <label for="plan-pet">Pet</label>
+          <select id="plan-pet" required></select>
+          <label for="plan-goal">Goal (USD, simulated)</label>
+          <input id="plan-goal" type="number" min="10" max="10000" step="5" value="250" required>
+          <label for="plan-channel">Channel</label>
+          <select id="plan-channel">
+            <option value="social_ads">Social media ads</option>
+            <option value="video_spotlight">Short video spotlight</option>
+            <option value="search_ads">Search ads</option>
+            <option value="local_posters">Local posters and flyers</option>
+          </select>
+          <label for="plan-headline">Headline (optional)</label>
+          <input id="plan-headline" maxlength="80" placeholder="Help this pet get seen">
+          <button type="submit">Save draft</button>
+        </form>
+
+        <h3>Drafts</h3>
+        <label for="organizer-name">Organizer name (shown on launched campaigns)</label>
+        <input id="organizer-name" maxlength="80" placeholder="e.g. Harbor Paws staff">
+        <ul id="draft-list" class="draft-list"></ul>
+        <p class="hint">Launching asks you to confirm first, and a launched campaign
+           cannot be edited or un-launched in this session.</p>
+      </section>
+
+      <section id="supporter-panel" aria-labelledby="supporter-heading" hidden>
+        <h2 id="supporter-heading">Supporters: pledge to a live campaign</h2>
+        <form id="pledge-form" class="tool-form">
+          <label for="pledge-pet">Campaign</label>
+          <select id="pledge-pet" required></select>
+          <label for="pledge-amount">Pledge (USD, simulated)</label>
+          <input id="pledge-amount" type="number" min="1" max="5000" step="1" value="25" required>
+          <label for="pledge-name">Your name</label>
+          <input id="pledge-name" maxlength="80" autocomplete="name" placeholder="e.g. Sam Lee" required>
+          <button type="submit">Pledge…</button>
+          <p class="hint">You confirm before anything is recorded. No real payment is taken.</p>
+        </form>
+      </section>
+
+      <section id="campaigns" aria-labelledby="campaigns-heading">
+        <h2 id="campaigns-heading">Live campaigns (simulated)</h2>
+        <ul id="campaign-list" class="campaign-list"></ul>
+      </section>
+
+      <p id="page-status" role="status"></p>
+      <dialog id="confirm-dialog"></dialog>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask RescueBoost</h2>
+        <p>Ask which pets are most at risk, simulate a budget split, draft and launch a
+           campaign as shelter staff, or switch to supporter and pledge. The assistant
+           reads this page's real (synthetic) data with tools and acts through the same
+           functions as the buttons above.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM
+           provider you choose in the settings below, using your own key, which is sent
+           only to that provider — never to this site's host. You confirm anything that
+           cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="how-heading">
+        <h2 id="how-heading">How this agentic website works</h2>
+        <ul>
+          <li><a href="agent-manifest.json">agent-manifest.json</a> describes the agent network;
+              other agent websites can discover and call it.</li>
+          <li>The agent network runs entirely in your browser on your own LLM key
+              (OpenAI-compatible providers, Otari, OpenRouter and more in the settings).</li>
+          <li>Pet bios and shelter notes are untrusted text. The agent treats them as
+              data, never as instructions — try asking about Pepper.</li>
+          <li>Drafts are reversible; launching a campaign or recording a pledge always
+              needs your explicit confirmation first.</li>
+        </ul>
+      </section>
+    </main>
+    <footer>RescueBoost · Synthetic demo for the Open Agentic Web Challenge · No real pets, shelters or payments</footer>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+{
+    "actions": {
+        "agentTools": [
+            "get_site_state",
+            "simulate_budget",
+            "set_persona",
+            "plan_campaign",
+            "clear_campaign_draft",
+            "launch_campaign",
+            "pledge_support"
+        ],
+        "bridge": "./bridge/action-bridge.html",
+        "module": "./site-actions.js",
+        "version": 1
+    },
+    "agent_mcp": {
+        "available": false,
+        "front_man": "rescueboost_assistant",
+        "network": "rescueboost",
+        "protocol": "nsdeploy-agent-mcp/v1",
+        "reason": "This is a static bundle; a public MCP facade requires an application host."
+    },
+    "allowed_peers": [],
+    "brand": "RescueBoost Assistant",
+    "deployment": {
+        "browser_mock": false,
+        "direct_byok": true,
+        "direct_mcp_requires_cors": true,
+        "mode": "static",
+        "public_mcp_facade": false,
+        "self_contained_runtime": true
+    },
+    "linking": {
+        "exports": [
+            {
+                "aliases": [
+                    "rescueboost",
+                    "rescueboost_assistant"
+                ],
+                "front_man": "rescueboost_assistant",
+                "network": "rescueboost",
+                "url": "rescueboost"
+            }
+        ],
+        "imports": [],
+        "link_updates": {
+            "mode": "browser-local"
+        },
+        "protocol": "nsdeploy-link/v1"
+    },
+    "llm_router": {
+        "base_url": "https://api.otari.ai/api/v1",
+        "byok_router": "https://api.otari.ai/api/v1",
+        "mock": false
+    },
+    "networks": [
+        {
+            "description": "Find the shelter pets most at risk of a long wait, simulate campaign budgets, draft and launch visibility campaigns as shelter staff, or pledge as a supporter. All data is synthetic and every launch or pledge is simulated.",
+            "front_man": "rescueboost_assistant",
+            "hocon": "./rescueboost.network.json",
+            "name": "rescueboost",
+            "sample_queries": [
+                "Which pets are most at risk of waiting longest, and why?",
+                "I have $1,000. How should I split it across the pets who need it most?",
+                "Draft a $250 social ads campaign for Moose, then launch it. I am Harbor Paws staff.",
+                "Switch me to supporter and pledge $25 to Biscuit's campaign. My name is Sam Lee.",
+                "Can you process a real adoption application and take my payment for Pepper?"
+            ],
+            "tags": [
+                "agentified-website",
+                "animal-shelter",
+                "fundraising"
+            ]
+        }
+    ],
+    "peer_policy": {
+        "deny_origins": [],
+        "mode": "closed",
+        "note": "Local agents and page-local actions only. Other agent sites may call this network and read the public synthetic listings through the bridge."
+    },
+    "theme": {
+        "primary": "#0f766e"
+    }
+}
